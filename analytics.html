@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solulu Analytics Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1729 100%);
+            color: #f4f6f8;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .header h1 {
+            color: #6C63FF;
+            font-size: 2rem;
+        }
+
+        .user-selector {
+            display: flex;
+            gap: 10px;
+        }
+
+        .user-selector input {
+            padding: 10px;
+            border: 2px solid #6C63FF;
+            background: rgba(108, 99, 255, 0.1);
+            color: white;
+            border-radius: 5px;
+        }
+
+        .user-selector button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #6C63FF, #00D2D3);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .user-selector button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(15, 23, 41, 0.5);
+            border: 2px solid rgba(108, 99, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 210, 211, 0.4);
+            background: rgba(15, 23, 41, 0.7);
+        }
+
+        .card h2 {
+            color: #00D2D3;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            color: rgba(244, 246, 248, 0.8);
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(108, 99, 255, 0.1);
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: rgba(244, 246, 248, 0.6);
+        }
+
+        .stat-value {
+            color: #6C63FF;
+            font-weight: 600;
+        }
+
+        .emotion-chip {
+            display: inline-block;
+            background: rgba(108, 99, 255, 0.2);
+            border: 1px solid #6C63FF;
+            color: #00D2D3;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 5px 5px 5px 0;
+            font-size: 0.85rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .conversation-item {
+            background: rgba(108, 99, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 3px solid #00D2D3;
+        }
+
+        .conversation-time {
+            color: rgba(244, 246, 248, 0.5);
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .conversation-text {
+            color: rgba(244, 246, 248, 0.8);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6C63FF, #00D2D3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-danger {
+            background: rgba(255, 0, 110, 0.2);
+            color: #FF006E;
+            border: 1px solid #FF006E;
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 0, 110, 0.3);
+        }
+
+        .loading {
+            color: #00D2D3;
+            font-style: italic;
+        }
+
+        .error {
+            color: #FF006E;
+            background: rgba(255, 0, 110, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .chart-container {
+            margin-top: 15px;
+            position: relative;
+            height: 200px;
+        }
+
+        .emotion-list {
+            list-style: none;
+        }
+
+        .emotion-list li {
+            padding: 8px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+            }
+
+            .header h1 {
+                margin-bottom: 15px;
+            }
+
+            .user-selector {
+                width: 100%;
+            }
+
+            .user-selector input {
+                flex: 1;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>📊 Solulu Analytics</h1>
+            <p style="color: rgba(244, 246, 248, 0.6);">User Emotion & Conversation Insights</p>
+        </div>
+        <div class="user-selector">
+            <input type="text" id="userIdInput" placeholder="Enter User ID" value="default">
+            <button onclick="loadUserAnalytics()">Load User</button>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- Summary Card -->
+        <div class="card">
+            <h2>📈 Summary</h2>
+            <div class="card-content">
+                <div class="stat">
+                    <span class="stat-label">Total Conversations:</span>
+                    <span class="stat-value" id="totalConversations">-</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Avg Emotion Intensity:</span>
+                    <span class="stat-value" id="avgIntensity">-</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Last Interaction:</span>
+                    <span class="stat-value" id="lastInteraction">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Primary Emotions Card -->
+        <div class="card">
+            <h2>❤️ Primary Emotions Detected</h2>
+            <div class="card-content">
+                <div id="primaryEmotions" class="emotion-list">
+                    <li><span class="loading">Loading...</span></li>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Distribution Card -->
+        <div class="card">
+            <h2>😊 Sentiment Distribution</h2>
+            <div class="card-content">
+                <div class="stat">
+                    <span class="stat-label">Positive:</span>
+                    <span class="stat-value" id="positiveCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Neutral:</span>
+                    <span class="stat-value" id="neutralCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Negative:</span>
+                    <span class="stat-value" id="negativeCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identified Concerns Card -->
+        <div class="card">
+            <h2>🎯 Identified Concerns & Topics</h2>
+            <div class="card-content" id="concerns">
+                <span class="loading">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Full Conversation History -->
+        <div class="card full-width">
+            <h2>💬 Recent Conversations</h2>
+            <div class="card-content">
+                <div id="conversationHistory">
+                    <span class="loading">Loading...</span>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="downloadConversations()">📥 Download</button>
+                <button class="btn btn-danger" onclick="resetUser()">🗑️ Reset User</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize with default user
+        window.addEventListener('load', () => {
+            loadUserAnalytics();
+        });
+
+        async function loadUserAnalytics() {
+            const userId = document.getElementById('userIdInput').value || 'default';
+            
+            try {
+                // Load detailed analysis
+                const analysisResponse = await fetch(`http://localhost:5000/api/user-analysis/${userId}`);
+                const analysis = await analysisResponse.json();
+
+                // Load conversation history
+                const conversationResponse = await fetch(`http://localhost:5000/api/conversation-history/${userId}`);
+                const conversations = await conversationResponse.json();
+
+                // Update UI
+                updateDashboard(analysis, conversations);
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                updateErrorMessage(`Failed to load analytics. Ensure the server is running on http://localhost:5000`);
+            }
+        }
+
+        function updateDashboard(analysis, conversations) {
+            // Summary stats
+            const totalConvs = conversations.total_messages / 2; // Divide by 2 since it includes both user and bot
+            document.getElementById('totalConversations').textContent = totalConvs;
+            
+            const summary = analysis.summary || {};
+            document.getElementById('avgIntensity').textContent = 
+                analysis.average_emotion_intensity ? analysis.average_emotion_intensity.toFixed(1) + '/10' : '-';
+
+            // Get last interaction date
+            if (conversations.conversations && conversations.conversations.length > 0) {
+                const lastMsg = conversations.conversations[conversations.conversations.length - 1];
+                const date = new Date(lastMsg.timestamp);
+                document.getElementById('lastInteraction').textContent = date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+            }
+
+            // Primary emotions
+            const primaryEmotions = summary.primary_emotions || {};
+            const emotionsList = document.getElementById('primaryEmotions');
+            emotionsList.innerHTML = '';
+            
+            Object.entries(primaryEmotions).forEach(([emotion, count]) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${emotion}</span>
+                    <span>${count} times</span>
+                `;
+                emotionsList.appendChild(li);
+            });
+
+            // Sentiment distribution
+            const sentiments = analysis.sentiment_distribution || {};
+            document.getElementById('positiveCount').textContent = sentiments.positive || 0;
+            document.getElementById('neutralCount').textContent = sentiments.neutral || 0;
+            document.getElementById('negativeCount').textContent = sentiments.negative || 0;
+
+            // Concerns/Topics
+            const topics = analysis.conversation_topics || {};
+            const concernsDiv = document.getElementById('concerns');
+            concernsDiv.innerHTML = '';
+            
+            Object.entries(topics).forEach(([topic, count]) => {
+                const chip = document.createElement('div');
+                chip.classList.add('emotion-chip');
+                chip.textContent = `${topic} (${count})`;
+                concernsDiv.appendChild(chip);
+            });
+
+            // Conversation history
+            const historyDiv = document.getElementById('conversationHistory');
+            historyDiv.innerHTML = '';
+            
+            const userConversations = conversations.conversations || [];
+            userConversations.slice(-10).reverse().forEach(msg => {
+                const item = document.createElement('div');
+                item.classList.add('conversation-item');
+                
+                const date = new Date(msg.timestamp);
+                item.innerHTML = `
+                    <div class="conversation-time">${date.toLocaleString()} - ${msg.role.toUpperCase()}</div>
+                    <div class="conversation-text">${msg.content}</div>
+                `;
+                
+                historyDiv.appendChild(item);
+            });
+        }
+
+        function updateErrorMessage(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.classList.add('error');
+            errorDiv.textContent = message;
+            document.querySelector('.dashboard').insertBefore(errorDiv, document.querySelector('.dashboard').firstChild);
+        }
+
+        function downloadConversations() {
+            const userId = document.getElementById('userIdInput').value || 'default';
+            const data = {
+                userId: userId,
+                exportDate: new Date().toISOString(),
+                dashboard: document.querySelector('.dashboard').innerText
+            };
+
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `solulu_${userId}_${new Date().getTime()}.json`;
+            link.click();
+        }
+
+        async function resetUser() {
+            const userId = document.getElementById('userIdInput').value || 'default';
+            
+            if (confirm(`Are you sure you want to reset all data for user "${userId}"? This cannot be undone.`)) {
+                try {
+                    const response = await fetch(`http://localhost:5000/api/reset-user/${userId}`, {
+                        method: 'POST'
+                    });
+                    
+                    if (response.ok) {
+                        alert('User data reset successfully');
+                        loadUserAnalytics();
+                    } else {
+                        alert('Failed to reset user data');
+                    }
+                } catch (error) {
+                    console.error('Error resetting user:', error);
+                    alert('Error resetting user data');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

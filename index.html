@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solulu | Nurturing Souls with Calm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="mascot" id="mascot"></div>
+
+    <header>
+        <div class="logo">Solulu</div>
+        <nav>
+            <a href="#" style="color:rgba(244, 246, 248, 0.8); text-decoration:none; font-weight: 500; transition: all 0.3s ease; position: relative;">About
+                <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #6C63FF, #00D2D3); transition: width 0.3s ease;" class="nav-underline"></span>
+            </a>
+            <a href="#" style="color:rgba(244, 246, 248, 0.8); text-decoration:none; font-weight: 500; transition: all 0.3s ease; position: relative;">Contact
+                <span style="position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #6C63FF, #00D2D3); transition: width 0.3s ease;" class="nav-underline"></span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Nurturing Souls with Calm</h1>
+        <p>Understand Yourself Better • Navigate Life with More Clarity • Thoughtful AI for Personal Growth</p>
+        <button class="hero-btn" onclick="toggleChat(event)">Try Solulu</button>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="feature-card">
+            <h3>Presence Without Pressure</h3>
+            <p>A personal emotional space that doesn't demand daily check-ins, streaks, or explanations.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Space for Thoughts</h3>
+            <p>Write, reflect, or stay silent. Your thoughts don't need to be organised to belong here.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Continuity Over Time</h3>
+            <p>Solulu holds your emotional context gently, so every return feels familiar, not like a reset.</p>
+        </div>
+    </section>
+
+    <!-- Meet Solulu Section -->
+    <section class="about-section">
+        <h2>Meet Solulu</h2>
+        <p>Solulu is not a therapist. Solulu is a digital emotional companion, a quiet presence designed to sit with you during everyday moments of thought, feeling, and reflection.</p>
+        <div class="solulu-traits">
+            <div class="trait">For some people, Solulu feels like a listener.</div>
+            <div class="trait">For others, like the company.</div>
+            <div class="trait">For many, just a calm presence.</div>
+        </div>
+    </section>
+
+    <div class="chat-toggle" id="toggleBtn" onclick="toggleChat(event)">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <div class="bot-avatar">💫</div>
+            <div style="flex: 1;">
+                <h4 style="margin:0; font-size: 1.05rem;">Solulu</h4>
+                <small style="color:#e0e0e0; font-size: 0.75rem; opacity: 0.9;">Your Calm Companion</small>
+            </div>
+            <span style="cursor:pointer; font-size: 1.3rem; transition: all 0.3s ease; opacity: 0.8; margin-left: auto;" onclick="document.getElementById('chatContainer').classList.remove('active');" class="close-btn">✕</span>
+        </div>
+        
+        <div class="chat-body" id="chatBody">
+            <div class="message bot-msg">Hello! I'm Solulu. How are you feeling today?</div>
+        </div>
+        
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="userInput" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Newsletter Section -->
+            <div class="footer-section newsletter-section">
+                <h3>Let's Find Your Calm Together</h3>
+                <p>Subscribe for FREE Self-help and Mental Health Resources</p>
+                <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+
+            <!-- Quick Links Section -->
+            <div class="footer-section links-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#tests">Self-Tests</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-section social-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/soulbottherapy" target="_blank" title="Instagram" class="social-icon">
+                        <span>📷</span>
+                    </a>
+                    <a href="https://www.facebook.com/people/Soulbottherapy/61568896954434/" target="_blank" title="Facebook" class="social-icon">
+                        <span>👍</span>
+                    </a>
+                    <a href="https://www.youtube.com/@soulbottherapy" target="_blank" title="YouTube" class="social-icon">
+                        <span>▶️</span>
+                    </a>
+                    <a href="https://www.linkedin.com/company/soulbottherapy/" target="_blank" title="LinkedIn" class="social-icon">
+                        <span>💼</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Legal Links Section -->
+            <div class="footer-section legal-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#cookies">Cookies Policy</a></li>
+                    <li><a href="#refund">Refund Policy</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 | Solulu Therapy - Nurturing Souls with Calm</p>
+        </div>
+    </footer>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+        const mascot = document.getElementById('mascot');
+
+        // Mascot Cursor Tracking
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let mascotX = mouseX;
+        let mascotY = mouseY;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Smooth mascot movement following cursor
+        function animateMascot() {
+            mascotX += (mouseX - mascotX) * 0.08;
+            mascotY += (mouseY - mascotY) * 0.08;
+            
+            // Calculate angle for fun tilting effect
+            const deltaX = mouseX - mascotX;
+            const deltaY = mouseY - mascotY;
+            const angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
+            
+            mascot.style.left = mascotX + 'px';
+            mascot.style.top = mascotY + 'px';
+            mascot.style.transform = `translate(-50%, -50%) rotate(${angle * 0.1}deg) scale(0.9)`;
+            
+            requestAnimationFrame(animateMascot);
+        }
+
+        animateMascot();
+
+        // Open Chat (stays open until X is clicked)
+        function toggleChat(event) {
+            if(event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            chatContainer.classList.add('active');
+        }
+
+        // Close Chat Only (Keep icon visible)
+        function closeChat(event) {
+            if(event) {
+                event.stopPropagation();
+                event.preventDefault();
+            }
+            chatContainer.classList.remove('active');
+        }
+
+        // Handle Enter Key
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Send Message Function - Integrated with Flask Backend
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return;
+
+            // 1. Add User Message
+            addMessage(text, 'user-msg');
+            userInput.value = '';
+
+            // 2. Show loading indicator
+            addMessage("Listening...", 'bot-msg loading-msg');
+
+            try {
+                // 3. Call Flask API
+                const response = await fetch('http://localhost:5000/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: text,
+                        user_id: localStorage.getItem('solulu_user_id') || 'default'
+                    })
+                });
+
+                const data = await response.json();
+
+                // 4. Remove loading indicator
+                const loadingMsg = chatBody.querySelector('.loading-msg');
+                if (loadingMsg) loadingMsg.remove();
+
+                // 5. Add bot response
+                if (data.response) {
+                    addMessage(data.response, 'bot-msg');
+                    
+                    // Show emotion detected (optional visual feedback)
+                    if (data.emotions?.primary_emotion) {
+                        const emotionMsg = document.createElement('div');
+                        emotionMsg.classList.add('emotion-tag');
+                        emotionMsg.textContent = `✨ Emotion: ${data.emotions.primary_emotion}`;
+                        emotionMsg.style.cssText = `
+                            font-size: 0.8rem;
+                            color: #00D2D3;
+                            margin: 5px 0;
+                            padding: 5px;
+                            background: rgba(0, 210, 211, 0.1);
+                            border-radius: 4px;
+                            text-align: center;
+                        `;
+                        chatBody.appendChild(emotionMsg);
+                    }
+                }
+            } catch (error) {
+                // Remove loading indicator
+                const loadingMsg = chatBody.querySelector('.loading-msg');
+                if (loadingMsg) loadingMsg.remove();
+                
+                console.error('API Error:', error);
+                console.error('Error details:', error.message);
+                addMessage("I'm having trouble connecting. Please make sure the server is running on http://localhost:5000", 'bot-msg');
+                addMessage("Check browser console (F12) for detailed error.", 'bot-msg');
+            }
+
+            // Auto scroll to bottom
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Helper to add message to DOM
+        function addMessage(text, className) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message');
+            // Split className by spaces and add each class separately
+            if (className) {
+                className.split(' ').forEach(cls => {
+                    if (cls) msgDiv.classList.add(cls);
+                });
+            }
+            msgDiv.innerText = text;
+            chatBody.appendChild(msgDiv);
+            
+            // Auto scroll to bottom
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Newsletter Subscribe Function
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.querySelector('input[type="text"]').value;
+            const email = form.querySelector('input[type="email"]').value;
+            
+            if(name && email) {
+                form.innerHTML = '<p style="color: var(--accent); font-weight: 600;">✓ Thank you for subscribing!</p>';
+                setTimeout(() => {
+                    form.reset();
+                    form.innerHTML = `
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    `;
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
