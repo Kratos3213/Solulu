@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Configure Gemini if API key available (read from env)
-GEMINI_API_KEY = os.getenv('AIzaSyA-_Rp7NlGMto_TeMYTRJZelxmYwUcjN2M')
+GEMINI_API_KEY = os.getenv('Your Key')
 if GEMINI_API_KEY:
     try:
         genai.configure(api_key=GEMINI_API_KEY)
@@ -308,3 +308,4 @@ if __name__ == "__main__":
         result = chatbot.chat(user_input)
         print(f"\nSolulu: {result['response']}")
         print(f"Emotion detected: {result['emotions']['primary_emotion']}\n")
+
